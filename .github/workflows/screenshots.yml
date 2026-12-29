@@ -8,8 +8,8 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: 21, cache: maven }
       - run: mvn -B verify
       - run: docker compose up --build --detach
@@ -31,7 +31,7 @@ jobs:
             const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
             await page.goto('http://localhost:8080/', { waitUntil: 'networkidle' });
             await page.screenshot({ path: 'docs/api.png' });
-            const get = page.locator('.opblock-get').first();
+            const get = page.locator('.opblock-get', { has: page.locator('[data-path="/api/v1/contacts"]') });
             await get.locator('.opblock-summary').click();
             await get.getByRole('button', { name: 'Try it out' }).click();
             await get.getByRole('button', { name: 'Execute' }).click();
